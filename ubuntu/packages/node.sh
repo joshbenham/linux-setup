@@ -3,9 +3,9 @@
 ask_question " <- Do you want to install/update Node? [y|n] "
 
 if said_yes ; then
-    curl -sL https://deb.nodesource.com/setup_16.x | sudo -E bash -
-    sudo apt-get install -y nodejs
-    source ~/.bashrc
+    (set -o pipefail; curl -fsSL https://deb.nodesource.com/setup_24.x | sudo -E bash -) || return 1
+    sudo apt-get install -y nodejs || return 1
+    hash -r
 fi
 
 
@@ -16,9 +16,8 @@ packages=(
 # TOOLS
 # ------------------------
 
-npm
 npm-check
-gulp
+gulp-cli@3
 bower
 
 
@@ -33,4 +32,4 @@ eslint-plugin-vue
 
 )
 
-sudo npm -g install ${packages[@]}
+sudo npm -g install "${packages[@]}"
